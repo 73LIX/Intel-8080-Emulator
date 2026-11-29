@@ -122,7 +122,7 @@ int decode8080(unsigned char *codebuffer, int pc){
         case 0x27: printf("DAA"); break;
         case 0x28: printf("NOP"); break;
         case 0x29: printf("DAD H"); break;
-        case 0x2A: printf("LHLD, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x2A: printf("LHLD $%02x%02x", code[2], code[1]); opbytes = 3; break;
         case 0x2B: printf("DCX H"); break;
         case 0x2C: printf("INR L"); break;
         case 0x2D: printf("DCR L"); break;
@@ -132,7 +132,7 @@ int decode8080(unsigned char *codebuffer, int pc){
         //0x30..0x3F
         case 0x30: printf("NOP"); break;
         case 0x31: printf("LXI SP, #$%02x%02x", code[2], code[1]); opbytes = 3; break;
-        case 0x32: printf("STA, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x32: printf("STA $%02x%02x", code[2], code[1]); opbytes = 3; break;
         case 0x33: printf("INX SP"); break;
         case 0x34: printf("INR M"); break;
         case 0x35: printf("DCR M"); break;
@@ -140,7 +140,7 @@ int decode8080(unsigned char *codebuffer, int pc){
         case 0x37: printf("STC"); break;
         case 0x38: printf("NOP"); break;
         case 0x39: printf("DAD SP"); break;
-        case 0x3A: printf("LDA, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x3A: printf("LDA $%02x%02x", code[2], code[1]); opbytes = 3; break;
         case 0x3B: printf("DCX SP"); break;
         case 0x3C: printf("INR A"); break;
         case 0x3D: printf("DCR A"); break;
@@ -272,6 +272,96 @@ int decode8080(unsigned char *codebuffer, int pc){
 		case 0xAD: printf("XRA L"); break;
 		case 0xAE: printf("XRA M"); break;
 		case 0xAF: printf("XRA A"); break;
+
+        //0xB0..0xBF
+        case 0xB0: printf("ORA B"); break;
+		case 0xB1: printf("ORA C"); break;
+		case 0xB2: printf("ORA D"); break;
+		case 0xB3: printf("ORA E"); break;
+		case 0xB4: printf("ORA H"); break;
+		case 0xB5: printf("ORA L"); break;
+		case 0xB6: printf("ORA M"); break;
+		case 0xB7: printf("ORA A"); break;
+		case 0xB8: printf("CMP B"); break;
+		case 0xB9: printf("CMP C"); break;
+		case 0xBA: printf("CMP D"); break;
+		case 0xBB: printf("CMP E"); break;
+		case 0xBC: printf("CMP H"); break;
+		case 0xBD: printf("CMP L"); break;
+		case 0xBE: printf("CMP M"); break;
+		case 0xBF: printf("CMP A"); break;
+
+        //0XC0..0XCF
+        case 0xC0: printf("RNZ"); break;
+		case 0xC1: printf("POP B"); break;
+		case 0xC2: printf("JNZ $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xC3: printf("JMP $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xC4: printf("CNZ $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xC5: printf("PUSH B"); break;
+		case 0xC6: printf("ADI #$%02x",code[1]); opbytes = 2; break;
+		case 0xC7: printf("RST 0"); break;
+		case 0xC8: printf("RZ"); break;
+		case 0xC9: printf("RET"); break;
+		case 0xCA: printf("JZ $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xCB: printf("JMP $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xCC: printf("CZ $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xCD: printf("CALL $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xCE: printf("ACI #$%02x",code[1]); opbytes = 2; break;
+		case 0xCF: printf("RST 1"); break;
+
+        //0xD0..0xDF
+        case 0xD0: printf("RNC"); break;
+		case 0xD1: printf("POP D"); break;
+		case 0xD2: printf("JNC $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xD3: printf("OUT #$%02x",code[1]); opbytes = 2; break;
+		case 0xD4: printf("CNC $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xD5: printf("PUSH D"); break;
+		case 0xD6: printf("SUI #$%02x",code[1]); opbytes = 2; break;
+		case 0xD7: printf("RST 2"); break;
+		case 0xD8: printf("RC"); break;
+		case 0xD9: printf("RET"); break;
+		case 0xDA: printf("JC $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xDB: printf("IN #$%02x",code[1]); opbytes = 2; break;
+		case 0xDC: printf("CC $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xDD: printf("CALL $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xDE: printf("SBI #$%02x",code[1]); opbytes = 2; break;
+		case 0xDF: printf("RST 3"); break;
+
+        //0XE0..0XEF
+        case 0xE0: printf("RPO"); break;
+		case 0xE1: printf("POP H"); break;
+		case 0xE2: printf("JPO $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xE3: printf("XTHL"); break;
+		case 0xE4: printf("CPO $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xE5: printf("PUSH H"); break;
+		case 0xE6: printf("ANI #$%02x",code[1]); opbytes = 2; break;
+		case 0xE7: printf("RST 4"); break;
+		case 0xE8: printf("RPE"); break;
+		case 0xE9: printf("PCHL"); break;
+		case 0xEA: printf("JPE $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xEB: printf("XCHG"); break;
+		case 0xEC: printf("CPE $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xED: printf("CALL $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xEE: printf("XRI #$%02x",code[1]); opbytes = 2; break;
+		case 0xEF: printf("RST 5"); break;
+
+        //0XF0..0XFF
+        case 0xF0: printf("RP");  break;
+		case 0xF1: printf("POP PSW"); break;
+		case 0xF2: printf("JP $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xF3: printf("DI"); break;
+		case 0xF4: printf("CP $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xF5: printf("PUSH PSW"); break;
+		case 0xF6: printf("ORI #$%02x",code[1]); opbytes = 2; break;
+		case 0xF7: printf("RST 6"); break;
+		case 0xF8: printf("RM"); break;
+		case 0xF9: printf("SPHL"); break;
+		case 0xFA: printf("JM $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xFB: printf("EI"); break;
+		case 0xFC: printf("CM $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xFD: printf("CALL $%02x%02x",code[2],code[1]); opbytes = 3; break;
+		case 0xFE: printf("CPI #$%02x",code[1]); opbytes = 2; break;
+		case 0xFF: printf("RST 7"); break;
     }
 }
 
