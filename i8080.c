@@ -73,166 +73,61 @@ int decode8080(unsigned char *codebuffer, int pc){
     printf("%04x", pc);
     switch(*code){
         //0x00..0x0F
-        case 0x00:
-            prinf("NOP");
-            break;
+        case 0x00: prinf("NOP"); break;
         case 0x01:
             printf("LXI B,#$%02x%02x", code[2], code[1]); //little endian that's why first code[2] then code[1] to convert into big endian
             opbytes = 3;
             break;
-        case 0x02:
-            printf("STAX B");
-            break;
-        case 0x03:
-            printf("INX B");
-            break;
-        case 0x04:
-            printf("INR B");
-            break;
-        case 0x05:
-            printf("DCR B");
-            break;
-        case 0x06:
-            printf("MVI B, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x07:
-            printf("RLC");
-            break;
-        case 0x08:
-            printf("NOP");
-            break;
-        case 0x09:
-            printf("DAD B");
-            break;
-        case 0x0A:
-            printf("LDAX B");
-            break;
-        case 0x0B:
-            printf("DCX B");
-            break;
-        case 0x0C:
-            printf("INR C");
-            break;
-        case 0x0D:
-            printf("DCR C");
-            break;
-        case 0x0E:
-            printf("MVI C, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x0F:
-            printf("RRC");
-            break;
+        case 0x02: printf("STAX B"); break;
+        case 0x03: printf("INX B"); break;
+        case 0x04: printf("INR B"); break;
+        case 0x05: printf("DCR B"); break;
+        case 0x06: printf("MVI B, #$%02x", code[1]); opbytes = 2; break;
+        case 0x07: printf("RLC"); break;
+        case 0x08: printf("NOP"); break;
+        case 0x09: printf("DAD B"); break;
+        case 0x0A: printf("LDAX B"); break;
+        case 0x0B: printf("DCX B"); break;
+        case 0x0C: printf("INR C"); break;
+        case 0x0D: printf("DCR C"); break;
+        case 0x0E: printf("MVI C, #$%02x", code[1]); opbytes = 2; break;
+        case 0x0F: printf("RRC"); break;
         
         //0x10..0x1F
-        case 0x10:
-            printf("NOP");
-            break;
-        case 0x11:
-            printf("LXI D, #$%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x12:
-            printf("STAX D");
-            break;
-        case 0x13:
-            printf("INX D");
-            break;
-        case 0x14:
-            printf("INR D");
-            break;
-        case 0x15:
-            printf("DCR D");
-            break;
-        case 0x16:
-            printf("MVI D, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x17:
-            printf("RAL");
-            break;
-        case 0x18:
-            printf("NOP");
-            break;
-        case 0x19:
-            printf("DAD H");
-            break;
-        case 0x1A:
-            printf("LDAX D");
-            break;
-        case 0x1B:
-            printf("DCX D");
-            break;
-        case 0x1C:
-            printf("INR E");
-            break;
-        case 0x1D:
-            printf("DCR E");
-            break;
-        case 0x1E:
-            printf("MVI E, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x1F:
-            printf("RAR");
-            break;
+        case 0x10: printf("NOP"); break;
+        case 0x11: printf("LXI D, #$%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x12: printf("STAX D"); break;
+        case 0x13: printf("INX D"); break;
+        case 0x14: printf("INR D"); break;
+        case 0x15: printf("DCR D"); break;
+        case 0x16: printf("MVI D, #$%02x", code[1]); opbytes = 2; break;
+        case 0x17: printf("RAL"); break;
+        case 0x18: printf("NOP"); break;
+        case 0x19: printf("DAD H"); break;
+        case 0x1A: printf("LDAX D"); break;
+        case 0x1B: printf("DCX D"); break;
+        case 0x1C: printf("INR E"); break;
+        case 0x1D: printf("DCR E"); break;
+        case 0x1E: printf("MVI E, #$%02x", code[1]); opbytes = 2; break;
+        case 0x1F: printf("RAR"); break;
 
-        //[]TODO
         //0x20..0x2F
-        case 0x20:
-            printf("NOP");
-            break;
-        case 0x21:
-            printf("LXI D, #$%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x22:
-            printf("SHLD $%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break; 
-        case 0x23:
-            printf("INX H");
-            break;
-        case 0x24:
-            printf("INR H"); 
-            break;
-        case 0x25:
-            printf("DCR H");
-            break;
-        case 0x26:
-            printf("MVI H, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x27:
-            printf("DAA");
-            break;
-        case 0x28:
-            printf("NOP");
-            break;
-        case 0x29:
-            printf("DAD H");
-            break;
-        case 0x2A:
-            printf("LHLD, $%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x2B:
-            printf("DCX H");
-            break;
-        case 0x2C:
-            printf("INR L");
-            break;
-        case 0x2D:
-            printf("DCR L");
-            break;
-        case 0x2E:
-            printf("MVI L, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x2F:
-            printf("CMA");
-            break;
+        case 0x20: printf("NOP"); break;
+        case 0x21: printf("LXI D, #$%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x22: printf("SHLD $%02x%02x", code[2], code[1]); opbytes = 3; break; 
+        case 0x23: printf("INX H"); break;
+        case 0x24: printf("INR H"); break;
+        case 0x25: printf("DCR H"); break;
+        case 0x26: printf("MVI H, #$%02x", code[1]); opbytes = 2; break;
+        case 0x27: printf("DAA"); break;
+        case 0x28: printf("NOP"); break;
+        case 0x29: printf("DAD H"); break;
+        case 0x2A: printf("LHLD, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x2B: printf("DCX H"); break;
+        case 0x2C: printf("INR L"); break;
+        case 0x2D: printf("DCR L"); break;
+        case 0x2E: printf("MVI L, #$%02x", code[1]); opbytes = 2; break;
+        case 0x2F: printf("CMA"); break;
 
         //0x30..0x3F
         case 0x30: printf("NOP"); break;
@@ -359,6 +254,24 @@ int decode8080(unsigned char *codebuffer, int pc){
 		case 0x9D: printf("SBB L"); break;
 		case 0x9E: printf("SBB M"); break;
 		case 0x9F: printf("SBB A"); break;
+
+        //0xA0..0xAF
+        case 0xA0: printf("ANA B"); break;
+		case 0xA1: printf("ANA C"); break;
+		case 0xA2: printf("ANA D"); break;
+		case 0xA3: printf("ANA E"); break;
+		case 0xA4: printf("ANA H"); break;
+		case 0xA5: printf("ANA L"); break;
+		case 0xA6: printf("ANA M"); break;
+		case 0xA7: printf("ANA A"); break;
+		case 0xA8: printf("XRA B"); break;
+		case 0xA9: printf("XRA C"); break;
+		case 0xAA: printf("XRA D"); break;
+		case 0xAB: printf("XRA E"); break;
+		case 0xAC: printf("XRA H"); break;
+		case 0xAD: printf("XRA L"); break;
+		case 0xAE: printf("XRA M"); break;
+		case 0xAF: printf("XRA A"); break;
     }
 }
 
