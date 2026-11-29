@@ -290,6 +290,40 @@ int decode8080(unsigned char *codebuffer, int pc){
             break;
 
         //0x40..0x4F
+        case 0x40: printf("MOV B,B"); break;
+        case 0x41: printf("MOV B,C"); break;
+        case 0x42: printf("MOV B,D"); break;
+        case 0x43: printf("MOV B,E"); break;
+        case 0x44: printf("MOV B,H"); break;
+        case 0x45: printf("MOV B,L"); break;
+        case 0x46: printf("MOV B,M"); break;
+        case 0x47: printf("MOV B,A"); break;
+        case 0x48: printf("MOV C,B"); break;
+        case 0x49: printf("MOV C,C"); break;
+        case 0x4A: printf("MOV C,D"); break;
+        case 0x4B: printf("MOV C,E"); break;
+        case 0x4C: printf("MOV C,H"); break;
+        case 0x4D: printf("MOV C,L"); break;
+        case 0x4E: printf("MOV C,M"); break;
+        case 0x4F: printf("MOV C,A"); break;
+
+        //0x50..0x5F
+        case 0x50: printf("MOV D,B"); break;
+		case 0x51: printf("MOV D,C"); break;
+		case 0x52: printf("MOV D,D"); break;
+		case 0x53: printf("MOV D,E"); break;
+		case 0x54: printf("MOV D,H"); break;
+		case 0x55: printf("MOV D,L"); break;
+		case 0x56: printf("MOV D,M"); break;
+		case 0x57: printf("MOV D,A"); break;
+		case 0x58: printf("MOV E,B"); break;
+		case 0x59: printf("MOV E,C"); break;
+		case 0x5a: printf("MOV E,D"); break;
+		case 0x5b: printf("MOV E,E"); break;
+		case 0x5c: printf("MOV E,H"); break;
+		case 0x5d: printf("MOV E,L"); break;
+		case 0x5e: printf("MOV E,M"); break;
+		case 0x5f: printf("MOV E,A"); break;
     }
 }
 
