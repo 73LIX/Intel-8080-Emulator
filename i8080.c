@@ -235,59 +235,22 @@ int decode8080(unsigned char *codebuffer, int pc){
             break;
 
         //0x30..0x3F
-        case 0x30:
-            printf("NOP");
-            break;
-        case 0x31:
-            printf("LXI SP, #$%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x32:
-            printf("STA, $%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x33:
-            printf("INX SP");
-            break;
-        case 0x34:
-            printf("INR M");
-            break;
-        case 0x35:
-            printf("DCR M");
-            break;
-        case 0x36:
-            printf("MVI M, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x37:
-            printf("STC"); 
-            break;
-        case 0x38:
-            printf("NOP");
-            break;
-        case 0x39:
-            printf("DAD SP");
-            break;
-        case 0x3A:
-            printf("LDA, $%02x%02x", code[2], code[1]);
-            opbytes = 3;
-            break;
-        case 0x3B:
-            printf("DCX SP"); 
-            break;
-        case 0x3C:
-            printf("INR A");
-            break;
-        case 0x3D:
-            printf("DCR A");
-            break;
-        case 0x3E:
-            printf("MVI A, #$%02x", code[1]);
-            opbytes = 2;
-            break;
-        case 0x3F:
-            printf("CMC");
-            break;
+        case 0x30: printf("NOP"); break;
+        case 0x31: printf("LXI SP, #$%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x32: printf("STA, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x33: printf("INX SP"); break;
+        case 0x34: printf("INR M"); break;
+        case 0x35: printf("DCR M"); break;
+        case 0x36: printf("MVI M, #$%02x", code[1]); opbytes = 2; break;
+        case 0x37: printf("STC"); break;
+        case 0x38: printf("NOP"); break;
+        case 0x39: printf("DAD SP"); break;
+        case 0x3A: printf("LDA, $%02x%02x", code[2], code[1]); opbytes = 3; break;
+        case 0x3B: printf("DCX SP"); break;
+        case 0x3C: printf("INR A"); break;
+        case 0x3D: printf("DCR A"); break;
+        case 0x3E: printf("MVI A, #$%02x", code[1]); opbytes = 2; break;
+        case 0x3F: printf("CMC"); break;
 
         //0x40..0x4F
         case 0x40: printf("MOV B,B"); break;
@@ -318,12 +281,84 @@ int decode8080(unsigned char *codebuffer, int pc){
 		case 0x57: printf("MOV D,A"); break;
 		case 0x58: printf("MOV E,B"); break;
 		case 0x59: printf("MOV E,C"); break;
-		case 0x5a: printf("MOV E,D"); break;
-		case 0x5b: printf("MOV E,E"); break;
-		case 0x5c: printf("MOV E,H"); break;
-		case 0x5d: printf("MOV E,L"); break;
-		case 0x5e: printf("MOV E,M"); break;
-		case 0x5f: printf("MOV E,A"); break;
+		case 0x5A: printf("MOV E,D"); break;
+		case 0x5B: printf("MOV E,E"); break;
+		case 0x5C: printf("MOV E,H"); break;
+		case 0x5D: printf("MOV E,L"); break;
+		case 0x5E: printf("MOV E,M"); break;
+		case 0x5F: printf("MOV E,A"); break;
+
+        //0x60..0x6F
+        case 0x60: printf("MOV H,B"); break;
+		case 0x61: printf("MOV H,C"); break;
+		case 0x62: printf("MOV H,D"); break;
+		case 0x63: printf("MOV H,E"); break;
+		case 0x64: printf("MOV H,H"); break;
+		case 0x65: printf("MOV H,L"); break;
+		case 0x66: printf("MOV H,M"); break;
+		case 0x67: printf("MOV H,A"); break;
+		case 0x68: printf("MOV L,B"); break;
+		case 0x69: printf("MOV L,C"); break;
+		case 0x6A: printf("MOV L,D"); break;
+		case 0x6B: printf("MOV L,E"); break;
+		case 0x6C: printf("MOV L,H"); break;
+		case 0x6D: printf("MOV L,L"); break;
+		case 0x6E: printf("MOV L,M"); break;
+		case 0x6F: printf("MOV L,A"); break;
+
+        //0x70..0x7F
+        case 0x70: printf("MOV M,B"); break;
+		case 0x71: printf("MOV M,C"); break;
+		case 0x72: printf("MOV M,D"); break;
+		case 0x73: printf("MOV M,E"); break;
+		case 0x74: printf("MOV M,H"); break;
+		case 0x75: printf("MOV M,L"); break;
+		case 0x76: printf("HLT");     break;
+		case 0x77: printf("MOV M,A"); break;
+		case 0x78: printf("MOV A,B"); break;
+		case 0x79: printf("MOV A,C"); break;
+		case 0x7A: printf("MOV A,D"); break;
+		case 0x7B: printf("MOV A,E"); break;
+		case 0x7C: printf("MOV A,H"); break;
+		case 0x7D: printf("MOV A,L"); break;
+		case 0x7E: printf("MOV A,M"); break;
+		case 0x7F: printf("MOV A,A"); break;
+
+        //0x80..0x8F
+        case 0x80: printf("ADD B"); break;
+        case 0x81: printf("ADD C"); break;
+        case 0x82: printf("ADD D"); break;
+        case 0X83: printf("ADD E"); break;
+        case 0X84: printf("ADD H"); break;
+        case 0X85: printf("ADD L"); break;
+        case 0X86: printf("ADD M"); break;
+        case 0X87: printf("ADD A"); break;
+        case 0X88: printf("ADC B"); break;
+        case 0X89: printf("ADC C"); break;
+        case 0X8A: printf("ADC D"); break;
+        case 0X8B: printf("ADC E"); break;
+        case 0X8C: printf("ADC H"); break;
+        case 0X8D: printf("ADC L"); break;
+        case 0X8E: printf("ADC M"); break;
+        case 0X8F: printf("ADC A"); break;
+
+        //0x90..0x9F
+        case 0x90: printf("SUB B"); break;
+		case 0x91: printf("SUB C"); break;
+		case 0x92: printf("SUB D"); break;
+		case 0x93: printf("SUB E"); break;
+		case 0x94: printf("SUB H"); break;
+		case 0x95: printf("SUB L"); break;
+		case 0x96: printf("SUB M"); break;
+		case 0x97: printf("SUB A"); break;
+		case 0x98: printf("SBB B"); break;
+		case 0x99: printf("SBB C"); break;
+		case 0x9A: printf("SBB D"); break;
+		case 0x9B: printf("SBB E"); break;
+		case 0x9C: printf("SBB H"); break;
+		case 0x9D: printf("SBB L"); break;
+		case 0x9E: printf("SBB M"); break;
+		case 0x9F: printf("SBB A"); break;
     }
 }
 
