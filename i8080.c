@@ -62,6 +62,22 @@ void unimplemented_instruction(State8080 *state){
     exit(1);
 }
 
+//opcode functions
+
+//add with carry to accumulator
+void ADC(State8080 *state, uint8_t addend){
+    uint16_t result = (uint16_t)state->A + (uint16_t)addend + (uint16_t)state->SF.cy; //casting to 16-bit makes carry detection clear.
+    bcd_arithmetic_flags(state, result);
+    state->A = result & 0xFF;
+}
+
+//add to accumulator
+void ADD(State8080 *state, uint8_t addend){
+    uint16_t result = (uint16_t)state->A + (uint16_t)addend;
+    bcd_arithmetic_flags(state, result); 
+    state->A = result & 0xFF;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
