@@ -106,6 +106,15 @@ void CMC(State8080 *state){
     state->SF.cy = ~(state->SF.cy);
 }
 
+//Compare with Accumulator which subs an 8-bit value from A purely to update the condition flags without modifying A itself.
+void CMP(State8080 *state, uint8_t var){
+    uint16_t result = state->A - var;
+    state->SF.zf = (result == 0);
+    state->SF.s = (0x80 == (result & 0x80));
+    state->SF.pf = parity(result, 8);
+    state->SF.cy = (state->A < var);
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
