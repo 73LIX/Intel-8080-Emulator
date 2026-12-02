@@ -78,6 +78,34 @@ void ADD(State8080 *state, uint8_t addend){
     state->A = result & 0xFF;
 }
 
+
+//Logical AND with Accumulator
+void ANA(State8080 *state, uint8_t var){
+    uint16_t result = (uint16_t)state->A & (uint16_t)var;
+    bcd_arithmetic_flags(state, result);
+    state->SF.cy = 0;
+    state->A = result;
+}
+
+//jumps to a 16-bit target address while saving the return address on the stack
+void CALL(State8080 *state, unsigned char *opcode){
+    uint16_t ret = state->PC+2;
+    state->memory[state->SP - 1] = (ret >> 8) & 0xff;
+    state->memory[state->SP - 2] = ret & 0xff;
+    state->SP = state->SP - 2;
+    state->PC = (opcode[2] << 8) | opcode[1];
+}
+
+//Complement Accumulator content
+void CMA(State8080 *state){
+    state->A = ~(state->A);
+}
+
+//Complement Carry flag
+void CMC(State8080 *state){
+    state->SF.cy = ~(state->SF.cy);
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
