@@ -115,6 +115,34 @@ void CMP(State8080 *state, uint8_t var){
     state->SF.cy = (state->A < var);
 }
 
+void DAA(State8080 *state){
+    uint8_t fourLSB = ((state->A << 4) >> 4);
+    if((fourLSB > 0x09) || (state->SF.ac == 1)){
+        uint16_t resultLSB = fourLSB + 0X06;
+        state->A = state->A + 0x06;
+        bcd_arithmetic_flags(state, resultLSB);
+    }
+
+    uint8_t fourMSB = (state->A >> 4);
+    if((fourMSB > 0x09) || (state->SF.cy == 1)){
+        uint16_t resultMSB = fourMSB + 0x06;
+        state->A = state->A + 0x06;
+        bcd_arithmetic_flags(state, resultMSB);
+    } 
+}
+
+//decrement
+void DCR(State8080 *state, uint8_t *reg){
+    uint16_t result = *reg-1;
+
+    //updating flags
+    state->SF.zf = (result == 0);
+    state->SF.s = (0x80 == (result & 0x80));
+    state->SF.pf = parity(result, 8);
+    
+    *reg = (result & 0xff);
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
