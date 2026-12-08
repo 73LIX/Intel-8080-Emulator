@@ -184,6 +184,17 @@ void INX(uint8_t *msb_reg, uint8_t *lsb_reg){
     }
 }
 
+//jump instruction
+void JMP(State8080 *state, unsigned char *opcode){
+    state->PC = (opcode[2] << 8) | (opcode[1]);
+}
+
+//load accumulator with contents from a memory location
+void LDA(State8080 *state, unsigned char *opcode){
+    uint16_t address = (opcode[2] << 8) | (opcode[1]);
+    state->A = state->memory[address];
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
