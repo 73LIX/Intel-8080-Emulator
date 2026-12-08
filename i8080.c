@@ -160,6 +160,7 @@ void DCR(State8080 *state, uint8_t *reg){
 void DCX(uint8_t *msb_reg, uint8_t *lsb_reg){
     (*lsb_reg)--;
 
+    //underflow
     if(*lsb_reg == 0xff){
         (*msb_reg)--;
     }
@@ -171,6 +172,16 @@ void INR(State8080 *state, uint8_t *reg){
     *reg = (result & 0x00ff);
 
     update_arithmetic_flags(state, result);
+}
+
+//increment register pair
+void INX(uint8_t *msb_reg, uint8_t *lsb_reg){
+    (*lsb_reg)++;
+
+    //overflow
+    if(*lsb_reg == 0){
+        (*msb_reg)++;
+    }
 }
 
 int emulate(State8080 *state, bool printTrace){
