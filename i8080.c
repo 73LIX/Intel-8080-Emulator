@@ -131,6 +131,19 @@ void DAA(State8080 *state){
     } 
 }
 
+//add a register pair value with HL and then store result in HL
+void DAD(State8080 *state, uint32_t regPair){
+    uint32_t HL = (state->H << 8) | state->L;
+    uint32_t result = HL + regPair;
+    
+    //update the carry flag
+    state->SF.cy = ((result & 0xffff0000) > 0);
+
+    //store answer
+    state->H = (result & 0xff00) >> 8;
+    state->L = (result & 0xff);
+}
+
 //decrement
 void DCR(State8080 *state, uint8_t *reg){
     uint16_t result = *reg-1;
