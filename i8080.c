@@ -156,6 +156,15 @@ void DCR(State8080 *state, uint8_t *reg){
     *reg = (result & 0xff);
 }
 
+//decrement register pair
+void DCX(uint8_t *msbReg, uint8_t *lsbReg){
+    (*lsbReg)--;
+
+    if(*lsbReg == 0xff){
+        (*msbReg)--;
+    }
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
