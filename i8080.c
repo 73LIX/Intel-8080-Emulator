@@ -195,6 +195,12 @@ void LDA(State8080 *state, unsigned char *opcode){
     state->A = state->memory[address];
 }
 
+//load accumulator indirect -- loads accumulator with a value at a memory location which is pointed by a register pair
+void LDAX(State8080 *state, uint8_t *msb_reg, uint8_t *lsb_reg){
+    uint16_t reg_pair = (*msb_reg << 8) | *lsb_reg;
+    state->A = state->memory[reg_pair];
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
