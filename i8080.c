@@ -230,6 +230,15 @@ void ORA(State8080 *state, uint8_t var){
     state->A = result;
 }
 
+//pops two bytes(16 bits) off the top of the stack and loads them into a specified 16-bit register pair
+void POP(State8080 *state, uint8_t *msb_reg, uint8_t *lsb_reg){
+    *lsb_reg = state->memory[state->SP];
+    *msb_reg = state->memory[state->SP + 1];
+    
+    //incrementing the stack pointer by 2
+    state->SP += 2;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
