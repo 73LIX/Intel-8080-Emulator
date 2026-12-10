@@ -283,6 +283,15 @@ void PUSH_PSW(State8080 *state){
     state->SP -= 2;
 }
 
+//Shift register A 1 bit left
+//carry set to pre-shift bit 7
+void RAL(State8080 *state){
+    uint8_t temp = state->A;
+    uint8_t msb = (state->A >> 7);
+    state->A = (temp << 1) | (state->SF.cy);
+    state->SF.cy = msb;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
