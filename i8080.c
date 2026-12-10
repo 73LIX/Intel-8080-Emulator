@@ -292,6 +292,15 @@ void RAL(State8080 *state){
     state->SF.cy = msb;
 }
 
+//Shift register A 1 bit right
+//carry set to pre-shift bit 0
+void RAR(State8080 *state){
+    uint8_t temp = state->A;
+    uint8_t msb = (state->SF.cy & 0x01) << 7;
+    state->A = (temp >> 1) | msb;
+    state->SF.cy = (temp << 7) >> 7;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
