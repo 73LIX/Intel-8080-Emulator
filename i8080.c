@@ -317,6 +317,15 @@ void RLC(State8080 *state){
     state->SF.cy = ((temp >> 7) > 0);
 }
 
+//Shift register A 1 bit right and set msb to pre-shift lsb
+//Carry set to pre shift bit 0
+void RRC(State8080 *state){
+    uint8_t temp = state->A;
+    state->A = temp >> 1 | temp << 7;
+
+    state->SF.cy = ((state->A >> 7) > 0);
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
