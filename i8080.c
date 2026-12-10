@@ -301,6 +301,22 @@ void RAR(State8080 *state){
     state->SF.cy = (temp << 7) >> 7;
 }
 
+
+//unconditional subroutine return
+void RET(State8080 *state){
+    state->PC = (state->memory[state->SP + 1]) << 8 | (state->memory[state->SP]);
+    state->SP += 2;
+}
+
+//Shift register A 1 bit left and set lsb to pre-shift msb
+//carry set to pre shift bit 7
+void RLC(State8080 *state){
+    uint8_t temp = state->A;
+    state->A = temp << 1 | temp >> 7;
+
+    state->SF.cy = ((temp >> 7) > 0);
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
