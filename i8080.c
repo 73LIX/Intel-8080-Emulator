@@ -263,6 +263,15 @@ void POP_PSW(State8080 *state){
     state->SP += 2;
 }
 
+void PUSH(State8080 *state, uint8_t msb_reg, uint8_t lsb_reg){
+    state->memory[state->SP - 1] = msb_reg;
+    state->memory[state->SP - 2] = lsb_reg;
+
+    state->SP -= 2;
+}
+
+//PUSH_PSW
+
 int emulate(State8080 *state, bool printTrace){
 
 }
