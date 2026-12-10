@@ -270,7 +270,18 @@ void PUSH(State8080 *state, uint8_t msb_reg, uint8_t lsb_reg){
     state->SP -= 2;
 }
 
-//PUSH_PSW
+void PUSH_PSW(State8080 *state){
+    state->memory[state->SP-2] = (state->SF.cy & 0x01) | //0th position
+                                 (0x02) |                //1st
+                                 (state->SF.cy << 2) |   //2nd
+                                 (state->SF.ac << 4) |   //4th
+                                 (state->SF.zf << 6) |   //6th
+                                 (state->SF.s << 7) |    //7th
+                                 (0x00);                 //0 in other positions
+
+    state->memory[state->SP - 1] = state->A;
+    state->SP -= 2;
+}
 
 int emulate(State8080 *state, bool printTrace){
 
