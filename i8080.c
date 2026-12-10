@@ -201,6 +201,25 @@ void LDAX(State8080 *state, uint8_t *msb_reg, uint8_t *lsb_reg){
     state->A = state->memory[reg_pair];
 }
 
+//(L) = ((byte 3)(byte 2))
+//(H) = ((byte 3)(byte 2) + 1)
+//The content of the memory location, whose address is specified in byte 2 and byte 3
+//of the instruction, is moved to register L.
+//The content of the memory location at the succeeding address is moved to register H.
+void LHLD(State8080 *state, unsigned char *opcode){
+    uint16_t memLocation = (opcode[2] << 8) | opcode[1];
+
+    state->L = state->memory[memLocation];
+    state->H = state->memory[memLocation + 1];
+}
+
+
+//Load register pair immediate
+void LXI(uint8_t *msb_reg, uint8_t *lsb_reg, unsigned char *opcode){
+    *lsb_reg = opcode[1];
+    *msb_reg = opcode[2];
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
