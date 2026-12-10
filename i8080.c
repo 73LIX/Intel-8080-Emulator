@@ -239,6 +239,30 @@ void POP(State8080 *state, uint8_t *msb_reg, uint8_t *lsb_reg){
     state->SP += 2;
 }
 
+//pops two bytes from the top of the stack to restore the flag register and accumulator
+//increments the SP by 2
+void POP_PSW(State8080 *state){
+    uint8_t PSW = state->memory[state->SP];
+
+    //carry flag (CY) <- ((SP))_0
+    state->SF.cy = ((PSW & 0x1) != 0);
+
+    //parity flag (P) <- ((SP))_2
+    state->SF.pf = ((PSW & 0x4) != 0);
+
+    //auxiliary flag (AC) <- ((SP))_4
+    state->SF.ac = ((PSW & 0x10) != 0);
+
+    //zero flag (Z) <- ((SP))_6
+    state->SF.zf = ((PSW & 0x40) != 0);
+
+    //sign flag (S) <- ((SP))_7
+    state->SF.s = ((PSW & 0x80) != 0);
+
+    state->A = state->memory[state->SP + 1];
+    state->SP += 2;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
