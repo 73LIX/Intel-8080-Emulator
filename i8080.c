@@ -220,6 +220,16 @@ void LXI(uint8_t *msb_reg, uint8_t *lsb_reg, unsigned char *opcode){
     *msb_reg = opcode[2];
 }
 
+
+//bitwise OR between accumulator and a register
+void ORA(State8080 *state, uint8_t var){
+    uint16_t result = (uint16_t)state->A | (uint16_t)var;
+    bcd_arithmetic_flags(state, var);
+    state->SF.cy = 0;
+    state->SF.ac = 0;
+    state->A = result;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
