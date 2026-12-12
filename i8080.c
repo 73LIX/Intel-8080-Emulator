@@ -454,6 +454,59 @@ int emulate(State8080 *state, bool printTrace){
             break;
 
         /* 0x10 - 0x1F */
+        case 0x10: break; //NOP
+        case 0x11: //LXI D,D16
+            LXI(&state->D, &state->E, opcode);
+            state->PC += 2;
+            break;
+        case 0x12: //STAX D
+        {
+            uint16_t DE = (state->D << 8) | (state->E);
+            state->memory[DE] = state->A;
+        }
+        break;
+        case 0x13: //INX D
+            INX(&state->D, &state->E);
+            break;
+        case 0x14: //INR D
+            INR(state, &state->D);
+            break;
+        case 0x15: //DCR D
+            DCR(state, &state->D);
+            break;
+        case 0x16: //MVI D,D8
+            state->D = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x17: //RAL
+            RAL(state);
+            break;
+        case 0x18: break; //*NOP
+        case 0x19: //DAD D
+        {
+            uint16_t DE = (state->D << 8) | (state->E);
+            DAD(state, DE);
+        }
+            break;
+        case 0x1A: //LDAX D
+            LDAX(state, &state->D, &state->E);
+            break;
+        case 0x1B: //DCX D
+            DCX(&state->D, &state->E);
+            break;
+        case 0x1C: //INR E
+            INR(state, &state->E);
+            break;
+        case 0x1D: //DCR E
+            DCR(state, &state->E);
+            break;
+        case 0x1E: //MVI E,D8
+            state->E = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x1F: //RAR
+            RAR(state);
+            break;
     }
 }
 
