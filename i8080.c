@@ -350,10 +350,23 @@ void SBB(State8080 *state, uint8_t subtrahend){
     state->A = result & 0xff;
 }
 
+//subtract - subtracts a 8-bit value from A
 void SUB(State8080 *state, uint8_t subtrahend){
     uint16_t result = (uint16_t)state->A - (uint16_t)subtrahend;
     bcd_arithmetic_flags(state, result);
     state->A = result & 0xff;
+}
+
+//exhcnage H and L with D and E
+void XCHG(State8080 *state){
+    uint8_t reg_D = state->D;
+    uint8_t reg_E = state->E;
+
+    state->D = state->H;
+    state->E = state->L;
+
+    state->H = reg_D;
+    state->L = reg_E;
 }
 
 int emulate(State8080 *state, bool printTrace){
