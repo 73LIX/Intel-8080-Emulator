@@ -563,6 +563,60 @@ int emulate(State8080 *state, bool printTrace){
             break;
         
         /* 0x30 - 0x3F */
+        case 0x30: break; //NOP
+        case 0x31: //LXI SP,D16
+            state->SP = (opcode[2] << 8) | opcode[1];
+            state->PC += 2;
+            break;
+        case 0x32: //STA a16
+            STA(state, opcode);
+            state->PC += 2;
+            break;
+        case 0x33: //INX SP
+            state->SP++;
+            break;
+        case 0x34: //INR M
+            INR(state, &state->memory[address]);
+            break;
+        case 0x35: //DCR M
+            DCR(state, &state->memory[address]);
+            break;
+        case 0x36: //MVI M,D8
+            state->memory[address] = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x37: //STC
+            state->SF.cy = 1;
+            break;
+        case 0x38: break; //NOP
+        case 0x39: //DAD SP
+        {
+            uint32_t SP = state->SP;
+            DAD(state, SP);
+        }
+        break;
+        case 0x3A: //LDA addr
+            LDA(state, opcode);
+            state->PC += 2;
+            break;
+        case 0x3B: //DCX SP
+            state->SP--;
+            break;
+        case 0x3C: //INR A
+            INR(state, &state->A);
+            break;
+        case 0x3D: //DCR A
+            DCR(state, &state->A);
+            break;
+        case 0x3E: //MVI A,D8
+            state->A = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x3F: //CMC
+            CMC(state);
+            break;
+
+        /* 0x40 - 0x4F */
     }
 }
 
