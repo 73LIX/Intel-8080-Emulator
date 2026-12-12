@@ -386,7 +386,75 @@ void XTHL(State8080 *state){
 }
 
 int emulate(State8080 *state, bool printTrace){
+    //opcode is a pointer to the current instruction in memory
+    unsigned char *opcode = &(state->memory[state->PC]);
+    //print out log of CPU operations
+    if(printTrace){
+        decode8080(state->memory, state->PC);
+    }
 
+    state->PC += 1;
+    uint16_t address = (state->H << 8) | (state->L);
+
+    switch(*opcode){
+
+        /* 0x00 - 0x0F */
+        case 0x00: break; //NOP
+        case 0x01: //LXI B,D16
+            LXI(&state->B, &state->PC, opcode);
+            state->PC +=2;
+            break;
+        case 0x02:{ //STAX B
+            uint16_t BC = (state->B << 8) | (state->C);
+            state->memory[BC] = state->A;
+        }
+            break;
+        case 0x03: //INX B
+            INX(&state->B, &state->C);
+            break;
+        case 0x04: //INR B
+            INR(state, &state->B);
+            break;
+        case 0x05: //DCR B
+            DCR(state, &state->B);
+            break;
+        case 0x06: //MVI B,D8
+            state->B = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x07: //RLC
+            RLC(state);
+            break;
+        case 0x08: //*NOP
+            break;
+        case 0x09: //DAD B
+            {
+                uint32_t BC = (state->B << 8) | (state->PC);
+                DAD(state, BC);
+            }
+            break;
+        case 0x0A: //LDAX B
+            LDAX(state, &state->B, &state->C);
+            break;
+        case 0x0B: //DCX B
+            DCX(&state->B, &state->C);
+            break;
+        case 0x0C: //INR B
+            INR(state, &state->C);
+            break;
+        case 0x0D: //DCR B
+            DCR(state, &state->C);
+            break;
+        case 0x0E: //MVI C,D8
+            state->C = opcode[1];
+            state->PC += 1;
+            break;
+        case 0x0F: //RRC
+            RRC(state);
+            break;
+
+        /* 0x10 - 0x1F */
+    }
 }
 
 //reads raw bytes from codebuffer stating at address pc, prints the memory add and readable 8080 assembly mnemonic
