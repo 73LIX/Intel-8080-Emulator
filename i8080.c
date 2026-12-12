@@ -369,6 +369,22 @@ void XCHG(State8080 *state){
     state->L = reg_E;
 }
 
+//exclusive OR with Accumulator (A)
+void XRA(State8080 *state, uint8_t var){
+    uint16_t result = (uint16_t)state->A ^ (uint16_t)var;
+    bcd_arithmetic_flags(state, result);
+    state->SF.cy = 0;
+    state->SF.ac = 0;
+    state->A = result;
+}
+
+//The content of L is exchanged with memory addr specified by the content of SP
+//The content of H is exchanged with memory addr + 1 specified by the content of SP
+void XTHL(State8080 *state){
+    state->L = state->memory[state->SP];
+    state->H = state->memory[state->SP + 1];
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
