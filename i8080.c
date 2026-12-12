@@ -326,6 +326,22 @@ void RRC(State8080 *state){
     state->SF.cy = ((state->A >> 7) > 0);
 }
 
+//((byte 3)(byte 2 )) = (L)
+//((byte 3)(byte 2)+1) = (H)
+//The content of register L is moved to the memory location whose address is specified in byte 2 and byte 3
+//The content of register H is moved to the succeeding memory location
+void SHLD(State8080 *state, unsigned char *opcode){
+    uint16_t memLocation = (opcode[2] << 8) | opcode[1];
+
+    state->memory[memLocation] = state->L;
+    state->memory[memLocation + 1] = state->H;
+}
+
+void STA(State8080 *state, unsigned char *opcode){
+    uint16_t address = (opcode[2] << 8) | opcode[1];
+    state->memory[address] = state->A;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
