@@ -337,9 +337,17 @@ void SHLD(State8080 *state, unsigned char *opcode){
     state->memory[memLocation + 1] = state->H;
 }
 
+//copies a value from A into a 16-bit mem addr
 void STA(State8080 *state, unsigned char *opcode){
     uint16_t address = (opcode[2] << 8) | opcode[1];
     state->memory[address] = state->A;
+}
+
+//subtract with borrow - subtracts the A content with a 8-bit value plus the cy flag
+void SBB(State8080 *state, uint8_t subtrahend){
+    uint16_t result = (uint16_t)state->A - (uint16_t)subtrahend - (uint16_t)state->SF.cy;
+    bcd_arithmetic_flags(state, result);
+    state->A = result & 0xff;
 }
 
 int emulate(State8080 *state, bool printTrace){
