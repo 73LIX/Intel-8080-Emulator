@@ -350,6 +350,12 @@ void SBB(State8080 *state, uint8_t subtrahend){
     state->A = result & 0xff;
 }
 
+void SUB(State8080 *state, uint8_t subtrahend){
+    uint16_t result = (uint16_t)state->A - (uint16_t)subtrahend;
+    bcd_arithmetic_flags(state, result);
+    state->A = result & 0xff;
+}
+
 int emulate(State8080 *state, bool printTrace){
 
 }
