@@ -617,6 +617,56 @@ int emulate(State8080 *state, bool printTrace){
             break;
 
         /* 0x40 - 0x4F */
+        case 0x40: //MOV B,B
+            state->B = state->B;
+            break;
+        case 0x41: //MOV B,C
+            state->B = state->C;
+            break;
+        case 0x42: //MOV B,D
+            state->B = state->D;
+            break;
+        case 0x43: //MOV B,E
+            state->B = state->E;
+            break;
+        case 0x44: //MOV B,H
+            state->B = state->H;
+            break;
+        case 0x45: //MOV B,L
+            state->B = state->L;
+            break;
+        case 0x46: //MOV B,M
+            state->B = state->memory[address];
+            break;
+        case 0x47: //MOV B,A
+            state->B = state->A;
+            break;
+        case 0x48: //MOV C,B
+            state->C = state->B;
+            break;
+        case 0x49: //MOV C,C
+            state->C = state->C;
+            break;
+        case 0x4A: //MOV C,D
+            state->C = state->D;
+            break;
+        case 0x4B: //MOV C,E
+            state->C = state->E;
+            break;
+        case 0x4C: //MOV C,H
+            state->C = state->H;
+            break;
+        case 0x4D: //MOV C,L
+            state->C = state->L;
+            break;
+        case 0x4E: //MOV C,M
+            state->C = state->memory[address];
+            break;
+        case 0x4F: //MOV C,A
+            state->C = state->A;
+            break;
+
+        //0x50..0x5F
     }
 }
 
