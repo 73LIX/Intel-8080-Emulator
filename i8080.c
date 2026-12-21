@@ -869,6 +869,51 @@ int emulate(State8080 *state, bool printTrace){
         case 0x90: //SUB B
             SUB(state, state->B);
             break;
+        case 0x91: //SUB C
+            SUB(state, state->C);
+            break;
+        case 0x92: //SUB D
+            SUB(state, state->D);
+            break;
+        case 0x93: //SUB E
+            SUB(state, state->E);
+            break;
+        case 0x94: //SUB H
+            SUB(state, state->H);
+            break;
+        case 0x95: //SUB L
+            SUB(state, state->L);
+            break;
+        case 0x96: //SUB M
+            SUB(state, state->memory[address]);
+            break;
+        case 0x97: //SUB A
+            SUB(state, state->A);
+            break;
+        case 0x98: //SBB B
+            SBB(state, state->B);
+            break;
+        case 0x99: //SBB C
+            SBB(state, state->C);
+            break;
+        case 0x9A: //SBB D
+            SBB(state, state->D);
+            break;
+        case 0x9B: //SBB E
+            SBB(state, state->E);
+            break;
+        case 0x9C: //SBB H
+            SBB(state, state->H);
+            break;
+        case 0x9D: //SBB L
+            SBB(state, state->L);
+            break;
+        case 0x9E: //SBB M
+            SBB(state, state->memory[address]);
+            break;
+        case 0x9F: //SBB A
+            SBB(state, state->A);
+            break;
     }
 }
 
