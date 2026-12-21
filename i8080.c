@@ -865,6 +865,10 @@ int emulate(State8080 *state, bool printTrace){
         case 0x8F: // ADC A
             ADC(state, state->A);
             break;
+        //0x90..09F
+        case 0x90: //SUB B
+            SUB(state, state->B);
+            break;
     }
 }
 
