@@ -914,6 +914,58 @@ int emulate(State8080 *state, bool printTrace){
         case 0x9F: //SBB A
             SBB(state, state->A);
             break;
+        
+        //0xA0..0xAF
+        case 0xA0: //ANA B
+            ANA(state, state->B);
+            break;
+        case 0xA1: //ANA C
+            ANA(state, state->C);
+            break;
+        case 0xA2: //ANA D
+            ANA(state, state->D);
+            break;
+        case 0xA3: //ANA E
+            ANA(state, state->E);
+            break;
+        case 0xA4: //ANA H
+            ANA(state, state->H);
+            break;
+        case 0xA5: //ANA L
+            ANA(state, state->L);
+            break;
+        case 0xA6: //ANA M
+            ANA(state, state->memory[address]);
+            break;
+        case 0xA7: //ANA A
+            ANA(state, state->A);
+            break;
+        case 0xA8: //XRA B
+            XRA(state, state->B);
+            break;
+        case 0xA9: //XRA C
+            XRA(state, state->C);
+            break;
+        case 0xAA: //XRA D
+            XRA(state, state->D);
+            break;
+        case 0xAB: //XRA E
+            XRA(state, state->E);
+            break;
+        case 0xAC: //XRA H
+            XRA(state, state->H);
+            break;
+        case 0xAD: //XRA L
+            XRA(state, state->L);
+            break;
+        case 0xAE: //XRA M
+            XRA(state, state->memory[address]);
+            break;
+        case 0xAF: //XRA A
+            XRA(state, state->A);
+            break;
+        
+        //0xB0..0xBF
     }
 }
 
