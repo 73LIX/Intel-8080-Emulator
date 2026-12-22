@@ -1016,6 +1016,33 @@ int emulate(State8080 *state, bool printTrace){
             break;
         
         //0xC0..0xCF
+        case 0xC0: //RNZ
+            if(state->SF.zf == 0){
+                RET(state);
+            } break;
+        case 0xC1: //POP B
+            POP(state, &state->B, &state->C);
+            break;
+        case 0xC2: //JNZ adr16
+            if(state->SF.zf == 0){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xC3: //JMP adr16
+            JMP(state, opcode);
+            break;
+        case 0xC4: //CNZ adr16
+            if(state->SF.zf == 0){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xC5: //PUSH B
+            PUSH(state, state->B, state->C);
+            break;
     }
 }
 
