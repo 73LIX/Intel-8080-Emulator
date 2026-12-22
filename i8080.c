@@ -1043,6 +1043,18 @@ int emulate(State8080 *state, bool printTrace){
         case 0xC5: //PUSH B
             PUSH(state, state->B, state->C);
             break;
+        case 0xC6: //ADI D8
+            ADD(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xC7: //RST 0
+        {
+            unsigned char tmp[3];
+            tmp[1] = 0;
+            tmp[2] = 0;
+            CALL(state, tmp);
+        }
+        break;
     }
 }
 
