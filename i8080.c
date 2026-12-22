@@ -1070,6 +1070,35 @@ int emulate(State8080 *state, bool printTrace){
                 state->PC += 2;
             }
             break;
+        case 0xCB: //not a defined instruction; treated as NOP
+            break;
+        case 0xCC: //CZ a16
+            if (state->SF.zf == 1)
+            {
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xCD: //CALL a16
+            CALL(state, opcode);
+            break;
+        case 0xCE: //ACI D8
+            ADC(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xCF: //RST 1
+            {
+                unsigned char tmp[3];
+                tmp[1] = 8;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
+        
+        //0xD0..0xDF
+
+            
     }
 }
 
