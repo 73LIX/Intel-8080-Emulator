@@ -1043,6 +1043,58 @@ int emulate(State8080 *state, bool printTrace){
         case 0xC5: //PUSH B
             PUSH(state, state->B, state->C);
             break;
+        case 0xC6: //ADI D8
+            ADD(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xC7: //RST 0
+        {
+            unsigned char tmp[3];
+            tmp[1] = 0;
+            tmp[2] = 0;
+            CALL(state, tmp);
+        }
+        break;
+        case 0xC8: //RZ
+            if(state->SF.zf == 1){
+                RET(state);
+            } 
+            break;
+        case 0xC9: //RET
+            RET(state);
+            break;
+        case 0xCA: //JZ a16
+            if(state->SF.zf == 1){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xCB: //not a defined instruction; treated as NOP
+            break;
+        case 0xCC: //CZ a16
+            if (state->SF.zf == 1)
+            {
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xCD: //CALL a16
+            CALL(state, opcode);
+            break;
+        case 0xCE: //ACI D8
+            ADC(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xCF: //RST 1
+            {
+                unsigned char tmp[3];
+                tmp[1] = 8;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
         
         //0xD0..0xDF
         case 0xD0: //RNC
