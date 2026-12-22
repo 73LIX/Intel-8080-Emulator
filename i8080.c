@@ -966,6 +966,56 @@ int emulate(State8080 *state, bool printTrace){
             break;
         
         //0xB0..0xBF
+        case 0xB0: //ORA B
+            ORA(state, state->B);
+            break;
+        case 0xB1: //ORA C
+            ORA(state, state->C);
+            break;
+        case 0xB2: //ORA D
+            ORA(state, state->D);
+            break;
+        case 0xB3: //ORA E
+            ORA(state, state->E);
+            break;
+        case 0xB4: //ORA H
+            ORA(state, state->H);
+            break;
+        case 0xB5: //ORA L
+            ORA(state, state->L);
+            break;
+        case 0xB6: //ORA M
+            ORA(state, state->memory[address]);
+            break;
+        case 0xB7: //ORA A
+            ORA(state, state->A);
+            break;
+        case 0xB8: //CMP B
+            CMP(state, state->B);
+            break;
+        case 0xB9: //CMP C
+            CMP(state, state->C);
+            break;
+        case 0xBA: //CMP D
+            CMP(state, state->D);
+            break;
+        case 0xBB: //CMP E
+            CMP(state, state->E);
+            break;
+        case 0xBC: //CMP H
+            CMP(state, state->H);
+            break;
+        case 0xBD: //CMP L
+            CMP(state, state->L);
+            break;
+        case 0xBE: //CMP M
+            CMP(state, state->memory[address]);
+            break;
+        case 0xBF: //CMP A
+            CMP(state, state->A);
+            break;
+        
+        //0xC0..0xCF
     }
 }
 
