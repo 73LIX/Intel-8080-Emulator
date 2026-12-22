@@ -1055,6 +1055,21 @@ int emulate(State8080 *state, bool printTrace){
             CALL(state, tmp);
         }
         break;
+        case 0xC8: //RZ
+            if(state->SF.zf == 1){
+                RET(state);
+            } 
+            break;
+        case 0xC9: //RET
+            RET(state);
+            break;
+        case 0xCA: //JZ a16
+            if(state->SF.zf == 1){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
     }
 }
 
