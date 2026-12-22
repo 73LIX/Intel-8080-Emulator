@@ -1043,6 +1043,52 @@ int emulate(State8080 *state, bool printTrace){
         case 0xC5: //PUSH B
             PUSH(state, state->B, state->C);
             break;
+        
+        //0xD0..0xDF
+        case 0xD0: //RNC
+            if(state->SF.cy == 0){
+                RET(state);
+            }
+            break;
+        case 0xD1: //POP D
+            POP(state, &state->D, &state->E);
+            break;
+        case 0xD2: //JNC a16
+            if(state->SF.cy == 0){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xD3: //OUT D8
+            break;
+        case 0xD4: //CNC a16
+            if(state->SF.cy == 0){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xD5: //PUSH D
+            PUSH(state, state->D, state->E);
+            break;
+        case 0xD6: //SUI D8
+            SUB(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xD7: //RST 2
+            {
+                unsigned char tmp[3];
+                tmp[1] = 16;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
+        case 0xD8: //RC
+            if(state->SF.cy == 1){
+                RET(state);
+            }
+            break;
     }
 }
 
