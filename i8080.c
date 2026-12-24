@@ -1112,7 +1112,7 @@ int emulate(State8080 *state, bool printTrace){
                 state->PC += 2;
             }
             break;
-        case 0xD3: //OUT D8
+        case 0xD3: //OUT D8(later)
             break;
         case 0xD4: //CNC a16
             if(state->SF.cy == 0){
@@ -1140,6 +1140,17 @@ int emulate(State8080 *state, bool printTrace){
             if(state->SF.cy == 1){
                 RET(state);
             }
+            break;
+        case 0xD9: //duplicate of RET
+            break;
+        case 0xDA: //JC a16
+            if(state->SF.cy == 1){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xDB: //IN D8(later)
             break;
     }
 }
