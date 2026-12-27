@@ -1670,5 +1670,7 @@ void read_file_into_memory(State8080 *state, char *filename, uint32_t offset){
 }
 
 State8080 *init8080(void){
-
+    State8080 *state = calloc(1, sizeof(State8080));
+    state->memory = malloc(0x10000); //allocating 16K
+    return state;
 }
