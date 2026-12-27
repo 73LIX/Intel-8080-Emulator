@@ -1256,6 +1256,24 @@ int emulate(State8080 *state, bool printTrace){
             break;
         
         //0xF0..0xFF
+        case 0xF0: //RP
+            if(state->SF.s == 0){
+                RET(state);
+            }
+            break;
+        case 0xF1: //POP PSW
+            POP_PSW(state);
+            break;
+        case 0xF2: //JP a16
+            if(state->SF.s == 0){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xF3: //DI
+            state->interrupt_enable = 0;
+            break;
     }
 }
 
