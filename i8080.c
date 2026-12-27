@@ -1320,7 +1320,26 @@ int emulate(State8080 *state, bool printTrace){
                 state->PC += 2;
             }
             break;
+        case 0xFD: //-
+            break;
+        case 0xFE: //CPI D8
+            CMP(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xFF: //RST 7
+            {
+                unsigned char tmp[3];
+                tmp[1] = 56;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
+        
+        default:
+            unimplemented_instruction(state);
+            break;
     }
+    return clock_cycles8080[*opcode];
 }
 
 //reads raw bytes from codebuffer stating at address pc, prints the memory add and readable 8080 assembly mnemonic
