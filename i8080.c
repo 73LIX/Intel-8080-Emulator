@@ -401,7 +401,7 @@ int emulate(State8080 *state, bool printTrace){
         /* 0x00 - 0x0F */
         case 0x00: break; //NOP
         case 0x01: //LXI B,D16
-            LXI(&state->B, &state->PC, opcode);
+            LXI(&state->B, &state->C, opcode);
             state->PC +=2;
             break;
         case 0x02:{ //STAX B
@@ -429,7 +429,7 @@ int emulate(State8080 *state, bool printTrace){
             break;
         case 0x09: //DAD B
             {
-                uint32_t BC = (state->B << 8) | (state->PC);
+                uint32_t BC = (state->B << 8) | (state->C);
                 DAD(state, BC);
             }
             break;
