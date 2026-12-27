@@ -1652,7 +1652,21 @@ void genInterrupt(State8080 *state, int interrupt_num){
 }
 
 void read_file_into_memory(State8080 *state, char *filename, uint32_t offset){
+    FILE *f = fopen(filename, "rb");
 
+    if(f == NULL){
+        printf("error opening files: %s\n", filename);
+        exit(1);
+    }
+
+    fseek(f, 0L, SEEK_END);
+    int fsize = ftell(f);
+    fseek(f, 0L, SEEK_SET);
+
+    //fread reads data from the given stream into the array pointed to, by ptr(buffer)
+    uint8_t *buffer = &state->memory[offset];
+    fread(buffer, fsize, 1,f);
+    fclose(f);
 }
 
 State8080 *init8080(void){
