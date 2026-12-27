@@ -1274,6 +1274,35 @@ int emulate(State8080 *state, bool printTrace){
         case 0xF3: //DI
             state->interrupt_enable = 0;
             break;
+        case 0xF4: //CP a16
+            if(state->SF.s == 0){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xF5: //PUSH PSW
+            PUSH_PSW(state);
+            break;
+        case 0xF6: //ORI D8
+            ORA(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xF7: //RST 6
+            {
+                unsigned char tmp[3];
+                tmp[1] = 48;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
+        case 0xF8: //RM
+            if(state->SF.s == 1){
+                RET(state);
+            } break;
+        case 0xF9: //SPHL
+            state->SP = address;
+            break;
     }
 }
 
