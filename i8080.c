@@ -1642,7 +1642,13 @@ int decode8080(unsigned char *codebuffer, int pc){
 }
 
 void genInterrupt(State8080 *state, int interrupt_num){
+    //PUSH PC
+    PUSH(state, ((state->PC & 0xFF00) >> 8), (state->PC &0xFF));
 
+    //Set PC to low memory vector
+    //RST interrupt_num
+    state->PC = 8 * interrupt_num;
+    state->interrupt_enable = 0;
 }
 
 void read_file_into_memory(State8080 *state, char *filename, uint32_t offset){
