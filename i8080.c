@@ -1303,6 +1303,23 @@ int emulate(State8080 *state, bool printTrace){
         case 0xF9: //SPHL
             state->SP = address;
             break;
+        case 0xFA: //JM a16
+            if(state->SF.s == 1){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xFB: //EI
+            state->interrupt_enable = 1;
+            break;
+        case 0xFC: //CM a16
+            if(state->SF.s == 1){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
     }
 }
 
