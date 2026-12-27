@@ -1203,6 +1203,26 @@ int emulate(State8080 *state, bool printTrace){
         case 0xE5: //PUSH H
             PUSH(state, state->H, state->L);
             break;
+        case 0xE6: //ANI D8
+            ANA(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xE7: //RST 4
+            {
+                unsigned char tmp[3];
+                tmp[1] = 32;
+                tmp[2] = 0;
+                CALL(state,tmp);
+            }
+            break;
+        case 0xE8: //RPE
+            if(state->SF.pf == 1){
+                RET(state);
+            }
+            break;
+        case 0xE9: //PCHL
+            state->PC = address;
+            break;
     }
 }
 
