@@ -1190,6 +1190,19 @@ int emulate(State8080 *state, bool printTrace){
                 state->PC += 2;
             }
             break;
+        case 0xE3: //XTHL
+            XTHL(state);
+            break;
+        case 0xE4: //CPO a16
+            if(state->SF.pf == 0){
+                CALL(state,opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xE5: //PUSH H
+            PUSH(state, state->H, state->L);
+            break;
     }
 }
 
