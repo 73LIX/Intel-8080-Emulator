@@ -1165,6 +1165,16 @@ int emulate(State8080 *state, bool printTrace){
             SBB(state, opcode[1]);
             state->PC += 1;
             break;
+        case 0xDF: //RST 3
+        {
+            unsigned char tmp[3];
+            tmp[1] = 24;
+            tmp[2] = 0;
+            CALL(state, tmp);
+        }
+        break;
+
+        //0xE0..0xEF
     }
 }
 
