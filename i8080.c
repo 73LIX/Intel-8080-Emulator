@@ -1175,6 +1175,21 @@ int emulate(State8080 *state, bool printTrace){
         break;
 
         //0xE0..0xEF
+        case 0xE0: //RPO
+            if(state->SF.pf == 0){
+                RET(state);
+            }
+            break;
+        case 0xE1: //POP H
+            POP(state, &state->H, &state->L);
+            break;
+        case 0xE2: //JPO a16
+            if(state->SF.pf == 0){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
     }
 }
 
