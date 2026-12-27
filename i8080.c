@@ -1223,6 +1223,39 @@ int emulate(State8080 *state, bool printTrace){
         case 0xE9: //PCHL
             state->PC = address;
             break;
+        case 0xEA: //JPE a16
+            if(state->SF.pf == 1){
+                JMP(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xEB: //XCHG
+            XCHG(state);
+            break;
+        case 0xEC: //CPE a16
+            if(state->SF.pf == 1){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xED: // -
+            break;
+        case 0xEE: //XRI D8
+            XRA(state, opcode[1]);
+            state->PC += 1;
+            break;
+        case 0xEF: //RST 5
+            {
+                unsigned char tmp[3];
+                tmp[1] = 40;
+                tmp[2] = 0;
+                CALL(state, tmp);
+            }
+            break;
+        
+        //0xF0..0xFF
     }
 }
 
