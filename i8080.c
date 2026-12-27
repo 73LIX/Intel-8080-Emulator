@@ -1152,6 +1152,19 @@ int emulate(State8080 *state, bool printTrace){
             break;
         case 0xDB: //IN D8(later)
             break;
+        case 0xDC: //CC a16
+            if(state->SF.cy == 1){
+                CALL(state, opcode);
+            } else {
+                state->PC += 2;
+            }
+            break;
+        case 0xDD: // -
+            break;
+        case 0xDE: //SBI D8
+            SBB(state, opcode[1]);
+            state->PC += 1;
+            break;
     }
 }
 
